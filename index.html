@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#151517" />
+    <title>Ducky Live – Bad USB Scripts für den Flipper Zero</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦆</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Dateien -->
+      <section id="view-files" class="view">
+        <header class="bar">
+          <div class="brand">Ducky<b>Live</b></div>
+          <button id="btn-connect" class="pill">Verbinden</button>
+        </header>
+        <div id="demo-banner" class="banner demo" hidden>Demo-Modus – kein echter Flipper verbunden</div>
+        <div class="scroll">
+          <div id="no-ble" class="notice" hidden>
+            <b>Dieser Browser kann kein Bluetooth.</b>
+            <p>
+              Auf dem iPhone: Lade die kostenlose App <b>„Bluefy – Web BLE Browser“</b> aus dem App Store und öffne
+              diese Seite darin. Bis dahin kannst du Scripts schon auf dem Handy schreiben.
+            </p>
+            <button id="btn-demo" class="ghost">Demo ohne Flipper ausprobieren</button>
+          </div>
+
+          <div class="section-head">
+            <h2>Auf dem Flipper</h2>
+            <span id="path-label" class="path"></span>
+          </div>
+          <ul id="flipper-list" class="list"></ul>
+
+          <div class="section-head">
+            <h2>Auf dem Handy</h2>
+          </div>
+          <ul id="local-list" class="list"></ul>
+
+          <button id="btn-help" class="link">Hilfe &amp; Tipps</button>
+        </div>
+        <button id="btn-new" class="fab">＋ Neues Script</button>
+      </section>
+
+      <!-- Editor -->
+      <section id="view-editor" class="view" hidden>
+        <header class="bar">
+          <button id="btn-back" class="icon" aria-label="Zurück">‹</button>
+          <div class="title">
+            <div id="ed-name" class="name"></div>
+            <button id="ed-status" class="status"></button>
+          </div>
+          <button id="btn-more" class="icon" aria-label="Mehr">⋯</button>
+          <button id="btn-run" class="run" aria-label="Am Flipper ausführen">▶</button>
+        </header>
+        <div class="editor">
+          <pre id="ed-hl" aria-hidden="true"></pre>
+          <textarea
+            id="ed"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            wrap="soft"
+            aria-label="Script"
+          ></textarea>
+        </div>
+        <div id="ed-issues" class="issues"></div>
+        <div id="keys" class="keys"></div>
+      </section>
+    </div>
+
+    <div id="modal" class="modal" hidden></div>
+    <div id="toast" class="toast" hidden></div>
+
+    <script src="ducky.js"></script>
+    <script src="flipper-rpc.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
